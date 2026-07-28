@@ -1012,6 +1012,12 @@ int main( int argc, char *argv[] )
     SLOGD("Get HID data:%s", hid_buf_idb);
     property_set("persist.vendor.sys.hid", hid_buf_idb[0] ? hid_buf_idb : "");
 
+	char prop_ro_boot_serialno[PROPERTY_VALUE_MAX];
+	property_get("ro.boot.serialno", prop_ro_boot_serialno, "");
+	property_set("vendor.serialno", prop_ro_boot_serialno);
+	write_serialno2kernel(prop_ro_boot_serialno);
+
+#if 0
     if(SERIALNO_FROM_IDB)//read serialno form idb
     {
         vendor_storage_read_sn();
@@ -1032,6 +1038,7 @@ RANDOM_SN:
         generate_device_serialno(10, sn_buf_auto);
         update_serialno(sn_buf_auto);
     }
+#endif
     /*bool keybox=detect_keybox();
     if(keybox==true)
     {
